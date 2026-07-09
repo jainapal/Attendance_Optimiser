@@ -2,6 +2,10 @@ const express = require('express');
 const router = express.Router();
 const authMiddleware = require("../middleware/authMiddleware");
 const { getSubjects,attendClass,missClass,deleteSubject,addSubject,overrideAttendance,initializeDashboard} = require("../controllers/subjectController");
+const { validateSubject } = require("../validators/subjectValidator");
+const validationMiddleware = require("../middleware/validationMiddleware");
+
+
 
 // Bulk initialize a new user's dashboard with their customized template
 router.post("/initialize", authMiddleware, initializeDashboard);
@@ -13,7 +17,7 @@ router.get("/",authMiddleware, getSubjects);
   router.put("/:id/miss", authMiddleware, missClass);
 
   // 1. ADD A SINGLE SUBJECT MID-SEMESTER
-router.post("/",authMiddleware, addSubject);
+router.post("/",authMiddleware,validateSubject,validationMiddleware, addSubject);
 
 
 // 2. DELETE/DROP A SUBJECT

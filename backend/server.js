@@ -1,17 +1,19 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-
+const helmet = require("helmet");
 const app = express();
+
+app.use(helmet());
+// Middleware
+app.use(cors());
+app.use(express.json()); // Allows the server to read incoming JSON data
 
 const subjectRoutes = require('./routes/subjectRoutes');
 const authRoutes = require('./routes/authRoutes');
 
 const connectDB = require("./config/db");
 
-// Middleware
-app.use(cors());
-app.use(express.json()); // Allows the server to read incoming JSON data
 
 // Connect to MongoDB
 connectDB();
