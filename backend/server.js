@@ -1,22 +1,21 @@
 require('dotenv').config();
 const express = require('express');
-const mongoose = require('mongoose');
 const cors = require('cors');
-
 
 const app = express();
 
 const subjectRoutes = require('./routes/subjectRoutes');
 const authRoutes = require('./routes/authRoutes');
 
+const connectDB = require("./config/db");
+
 // Middleware
 app.use(cors());
 app.use(express.json()); // Allows the server to read incoming JSON data
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('⚡ MongoDB Connected Successfully'))
-  .catch(err => console.error('❌ MongoDB Connection Error:', err));
+connectDB();
+
 
 // Test Route
 app.get('/api/health', (req, res) => {

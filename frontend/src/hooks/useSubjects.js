@@ -19,7 +19,7 @@ export default function useSubjects(user) {
     try {
       setLoading(true);
   
-      const data = await getSubjects(user.id);
+      const data = await getSubjects();
   
       if (data && data.length > 0) {
         setSubjects(data);

@@ -1,5 +1,23 @@
+# Node modules
 node_modules/
+
+# Environment variables
 .env
+
+# Build folders
 dist/
-.vite/
+build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# macOS
 .DS_Store
+
+# VS Code
+.vscode/
+
+# Vite
+.vite/

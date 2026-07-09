@@ -1,11 +1,14 @@
 const express = require('express');
 const router = express.Router();
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const User = require('../models/User');
+const {
+  loginOrRegister,
+  googleLogin,
+} = require("../controllers/authController");
 
 // @route   POST /api/auth/login-or-register
 // @desc    Handles secure account creation or cryptographically verified login
+router.post("/login-or-register", loginOrRegister);
+{/*}
 router.post('/login-or-register', async (req, res) => {
   const { email, name, password, isRegistering } = req.body;
 
@@ -79,9 +82,12 @@ router.post('/login-or-register', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+*/}
 
 // @route   POST /api/auth/google-login
 // @desc    Verifies Google frontend token and logs user in/registers them automatically
+router.post("/google-login", googleLogin);
+{/*}
 router.post('/google-login', async (req, res) => {
   const { credential } = req.body;
 
@@ -140,5 +146,6 @@ router.post('/google-login', async (req, res) => {
     res.status(500).json({ error: "Google token validation failed: " + err.message });
   }
 });
+*/}
 
 module.exports = router;

@@ -71,7 +71,7 @@ export default function App() {
     if(!user || !user.id) return;
     try {
       setLoading(true);
-      const data = await getSubjects(user.id);
+      const data = await getSubjects();
       if (data.length > 0) {
         setSubjects(data);
         setHasDashboard(true);
@@ -162,6 +162,8 @@ export default function App() {
   };
 
   const activateDashboard = async () => {
+    const token = localStorage.getItem("matrix_token");
+    console.log("Token:", token);
     //Filter out empty rows
     const validSubjects = templateSubjects.filter(sub => sub.name.trim() !== '');
     if (validSubjects.length === 0) return alert("Please add at least one valid subject!");
@@ -169,7 +171,6 @@ export default function App() {
     //Ensure strict integer parsing so MONGODB doesn't reject strings
     const processedSubjects = validSubjects.map(sub => ({
       name: sub.name.trim(),
-      userId: user.id, // Linked directly to their new MongoDB profile
       attended: sub.attended === '' ? 0 : parseInt(sub.attended, 10),
       total: sub.total === '' ? 0 : parseInt(sub.total, 10),
       days: sub.days
@@ -178,10 +179,17 @@ export default function App() {
     try {
       setLoading(true);
       //send initialisation payload to backend
-      const res = await axios.post(`${BACKEND_URL}/initialize`, {
-        userId: user.id,
-        customizedSubjects: processedSubjects
-      });
+      const res = await axios.post(
+        `${BACKEND_URL}/initialize`,
+        {
+          customizedSubjects: processedSubjects,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
       // if backend returns newly created subject, set them directly
       if(res.data && res.data.subjects){
         setSubjects(res.data.subjects);
@@ -189,7 +197,10 @@ export default function App() {
       }
       else await fetchDashboardStatus();
     } catch (err) {
+      console.log(err.response);
+      console.log(err.response.data);
       console.error("Initialisation faild :", err)
+
       alert("Could not initialise your profile")
     }
     finally{
@@ -237,7 +248,6 @@ export default function App() {
   
     try {
       const newSubject = await addSubject({
-        userId: user.id,
         name: quickAddName.trim(),
         days: [],
       });

@@ -2,35 +2,81 @@ import axios from "axios";
 
 const API = "http://localhost:5001/api/subjects";
 
-export const getSubjects = async (userId) => {
-  const res = await axios.get(`${API}/${userId}`);
+
+export const getSubjects = async () => {
+  const token = localStorage.getItem("matrix_token");
+
+  const res = await axios.get(API, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
   return res.data;
 };
 
+
 export const attendClass = async (subjectId) => {
-  const res = await axios.put(`${API}/${subjectId}/attend`);
+  const token = localStorage.getItem("matrix_token");
+
+  const res = await axios.put(
+    `${API}/${subjectId}/attend`,
+    {},
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
   return res.data;
 };
 
 export const missClass = async (subjectId) => {
-  const res = await axios.put(`${API}/${subjectId}/miss`);
+  const token = localStorage.getItem("matrix_token");
+
+  const res = await axios.put(
+    `${API}/${subjectId}/miss`,
+    {},
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
   return res.data;
 };
 
 export const addSubject = async (subject) => {
-  const res = await axios.post(API, subject);
+  const token = localStorage.getItem("matrix_token");
+
+  const res = await axios.post(API, subject , {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
   return res.data;
 };
 
 export const deleteSubject = async (subjectId) => {
-  await axios.delete(`${API}/${subjectId}`);
+  const token = localStorage.getItem("matrix_token");
+
+  await axios.delete(`${API}/${subjectId}` , {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
 };
 
 export const overrideAttendance = async (subjectId, data) => {
+  const token = localStorage.getItem("matrix_token");
+
     const res = await axios.put(
       `${API}/${subjectId}/override`,
-      data
-    );
+      data , {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
   
     return res.data;
-  };
+};
