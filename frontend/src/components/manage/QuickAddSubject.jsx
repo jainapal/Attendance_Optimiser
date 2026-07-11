@@ -141,7 +141,8 @@ export default function QuickAddSubject({
 
       <button
         type="submit"
-        className="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-violet-600/20"
+        className="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 
+        hover:to-indigo-500 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-violet-600/20"
       >
         <Plus className="w-4 h-4" />
 

@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API = `${import.meta.env.VITE_API_URL}/subjects`;
+const API = `${import.meta.env.VITE_BACKEND_URL}/subjects`;
 
 export const getSubjects = async () => {
   const token = localStorage.getItem("matrix_token");

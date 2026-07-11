@@ -21,7 +21,7 @@ import AnalyticsPage from "./pages/AnalyticsPage";
 import { getSmartNotification } from "./utils/notificationUtils";
 import { calculateMetrics, calculateOverallStats } from "./utils/attendanceCalculator";
 
-const BACKEND_URL = import.meta.env.VITE_API_URL;
+const BACKEND_URL = `${import.meta.env.VITE_BACKEND_URL}/subjects`;
 
 
 
