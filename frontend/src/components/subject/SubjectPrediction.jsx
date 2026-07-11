@@ -1,9 +1,5 @@
-import React from "react";
-import {
-  CheckCircle2,
-  AlertCircle,
-  XCircle,
-} from "lucide-react";
+
+import {CheckCircle2,AlertCircle,XCircle,} from "lucide-react";
 
 export default function SubjectPrediction({ score, m }) {
   if (score >= 75) {

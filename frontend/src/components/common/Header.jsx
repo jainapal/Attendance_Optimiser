@@ -1,48 +1,45 @@
-import React from "react";
-import { Settings, X } from "lucide-react";
+import { Menu,X } from "lucide-react";
 
 export default function Header({
+  menuOpen,
+  setMenuOpen,
   isManageMode,
   setIsManageMode,
   setEditingSubjectId,
-  handleLogout,
+
 }) {
   return (
     <header className="bg-slate-900/80 backdrop-blur-md px-5 py-5 border-b border-slate-800/60 sticky top-0 z-20 flex justify-between items-center">
+
       <div>
-        <div className="flex items-center gap-2">
-          <h1 className="text-xl font-black tracking-tight text-white">
-            Attendance Matrix
-          </h1>
+        <h1 className="text-xl font-black text-white">
+          Attendance Matrix
+        </h1>
 
-          <button
-            onClick={handleLogout}
-            className="text-xs text-rose-400 font-bold hover:underline bg-slate-800 px-2 py-1 rounded-lg"
-          >
-            Logout
-          </button>
-        </div>
-
-        <p className="text-xs text-slate-400 font-medium">
+        <p className="text-xs text-slate-400">
           {isManageMode
             ? "🔧 Editing Active Timetable"
             : "Real-time Tracker Engine"}
         </p>
       </div>
 
-      <button
-        onClick={() => {
-          setIsManageMode(!isManageMode);
-          setEditingSubjectId(null);
-        }}
-        className={`p-3 rounded-xl border transition-all duration-300 ${
-          isManageMode
-            ? "bg-violet-600 border-violet-500 text-white shadow-lg shadow-violet-600/30"
-            : "bg-slate-800 border-slate-700/80 text-slate-300 hover:bg-slate-700"
-        }`}
-      >
-        {isManageMode ? <X className="w-4 h-4" /> : <Settings className="w-4 h-4" />}
-      </button>
+      {isManageMode ? (
+        <button onClick={() => {
+          setIsManageMode(false);
+          setEditingSubjectId(null);}}
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 hover:bg-red-500/20 transition-all"
+        >
+          <X size={18} />
+          Exit
+       </button>
+       ) : (
+       <button onClick={() => setMenuOpen(!menuOpen)}
+       className="p-3 rounded-xl bg-slate-800 border border-slate-700 text-white hover:bg-slate-700 transition-all"
+       >
+        {menuOpen ? (<X className="w-5 h-5" />) : (<Menu className="w-5 h-5" />)}
+       </button>
+      )}
+
     </header>
   );
 }

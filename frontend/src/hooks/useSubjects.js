@@ -1,13 +1,6 @@
 import { useState } from "react";
 
-import {
-  getSubjects,
-  attendClass,
-  missClass,
-  addSubject,
-  deleteSubject,
-  overrideAttendance,
-} from "../services/subjectService";
+import {getSubjects,} from "../services/subjectService";
 
 export default function useSubjects(user) {
   const [subjects, setSubjects] = useState([]);

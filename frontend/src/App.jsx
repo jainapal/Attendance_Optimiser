@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { RefreshCw } from 'lucide-react';
 import axios from 'axios';
 import {
@@ -11,22 +11,17 @@ import {
 } from "./services/subjectService";
 
 import { WEEK_DAYS, DAYS_OF_WEEK } from "./constants/weekDays";
-import Header from "./components/common/Header";
-import NotificationBanner from "./components/dashboard/NotificationBanner";
-import AggregateCard from "./components/dashboard/AggregateCard";
-import TodaySchedule from "./components/dashboard/TodaySchedule";
-import SubjectList from "./components/subject/SubjectList";
 import LoginPage from "./pages/LoginPage";
 import OnboardingPage from './pages/OnboardingPage';
-import QuickAddSubject from './components/manage/QuickAddSubject';
-
 import DashboardPage from "./pages/DashboardPage";
-
+import LeavePlanner from "./pages/LeavePlanner";
+import GoalPlannerPage from "./pages/GoalPlannerPage";
+import AnalyticsPage from "./pages/AnalyticsPage";
 
 import { getSmartNotification } from "./utils/notificationUtils";
 import { calculateMetrics, calculateOverallStats } from "./utils/attendanceCalculator";
 
-const BACKEND_URL = 'http://127.0.0.1:5001/api/subjects';
+const BACKEND_URL = import.meta.env.VITE_API_URL;
 
 
 
@@ -63,9 +58,17 @@ export default function App() {
   ]);
 
   const [quickAddName, setQuickAddName] = useState('');
+  const [quickAddAttended, setQuickAddAttended] = useState(0);
+  const [quickAddTotal, setQuickAddTotal] = useState(0);
+  const [quickAddDays, setQuickAddDays] = useState([]);
   const [editingSubjectId, setEditingSubjectId] = useState(null);
-  const [editAttended, setEditAttended] = useState(0);
-  const [editTotal, setEditTotal] = useState(0);
+  const [editAttended, setEditAttended] = useState("");
+  const [editTotal, setEditTotal] = useState("");
+  const [editName, setEditName] = useState("");
+  const [editDays, setEditDays] = useState([]);
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState("dashboard");
   
   const fetchDashboardStatus = async () => {
     if(!user || !user.id) return;
@@ -107,7 +110,7 @@ export default function App() {
         callback: async (response) => {
           try {
             setLoading(true);
-            const res = await axios.post('http://127.0.0.1:5001/api/auth/google-login', {
+            const res = await axios.post(`${BACKEND_URL}/auth/google-login`, {
               credential: response.credential
             });
             
@@ -117,7 +120,7 @@ export default function App() {
             setToken(res.data.token);
             setUser(res.data.user);
           } catch (err) {
-            alert("Google Sign-in failed to initialize session.");
+            alert("Google Sign-in failed to initialize session.",err);
           } finally {
             setLoading(false);
           }
@@ -163,7 +166,7 @@ export default function App() {
 
   const activateDashboard = async () => {
     const token = localStorage.getItem("matrix_token");
-    console.log("Token:", token);
+    
     //Filter out empty rows
     const validSubjects = templateSubjects.filter(sub => sub.name.trim() !== '');
     if (validSubjects.length === 0) return alert("Please add at least one valid subject!");
@@ -180,7 +183,7 @@ export default function App() {
       setLoading(true);
       //send initialisation payload to backend
       const res = await axios.post(
-        `${BACKEND_URL}/initialize`,
+        `${BACKEND_URL}/subjects/initialize`,
         {
           customizedSubjects: processedSubjects,
         },
@@ -197,10 +200,6 @@ export default function App() {
       }
       else await fetchDashboardStatus();
     } catch (err) {
-      console.log(err.response);
-      console.log(err.response.data);
-      console.error("Initialisation faild :", err)
-
       alert("Could not initialise your profile")
     }
     finally{
@@ -222,7 +221,7 @@ export default function App() {
       );
     } catch (err) {
       alert("Error updating attendance.");
-      console.error(err);
+      
     }
   };
 
@@ -237,41 +236,71 @@ export default function App() {
       );
     } catch (err) {
       alert("Error dropping subject.");
-      console.error(err);
+      
     }
   };
 
   const handleQuickAddSubject = async (e) => {
     e.preventDefault();
   
-    if (!quickAddName.trim()) return;
+    if (!quickAddName.trim()) {
+      alert("Enter subject name.");
+      return;
+    }
+    if (quickAddAttended > quickAddTotal) {
+      alert("Attended classes cannot exceed total classes.");
+      return;
+    }
+    if (quickAddDays.length === 0) {
+      alert("Select at least one lecture day.");
+      return;
+    }
   
     try {
       const newSubject = await addSubject({
         name: quickAddName.trim(),
-        days: [],
+        attended: Number(quickAddAttended),
+        total: Number(quickAddTotal),
+        days: quickAddDays,
       });
   
       setSubjects((prevSubjects) => [...prevSubjects, newSubject]);
-  
+
+      //Reset Form
       setQuickAddName("");
+      setQuickAddAttended(0);
+      setQuickAddTotal(0);
+      setQuickAddDays([]);
   
     } catch (err) {
       alert("Error adding subject.");
-      console.error(err);
+      
     }
   };
 
   const saveManualCorrection = async (id) => {
-    if (parseInt(editAttended) > parseInt(editTotal)) {
-      alert("Attended cannot exceed total!");
+    // Validation
+    if (!editName.trim()) {
+      alert("Course name cannot be empty.");
+      return;
+    }
+  
+    if (Number(editAttended) > Number(editTotal)) {
+      alert("Attended classes cannot exceed total classes.");
+      return;
+    }
+  
+    if (editDays.length === 0) {
+      alert("Please select at least one lecture day.");
       return;
     }
   
     try {
       const updatedSubject = await overrideAttendance(id, {
-        attended: editAttended,
-        total: editTotal,
+        name: editName.trim(),
+        attended: Number(editAttended),
+        total: Number(editTotal),
+        days: editDays,
       });
   
       setSubjects((prevSubjects) =>
@@ -280,14 +309,17 @@ export default function App() {
         )
       );
   
+      // Close edit mode
       setEditingSubjectId(null);
   
+      // Clear edit state
+      setEditName("");
+      setEditAttended(0);
+      setEditTotal(0);
+      setEditDays([]);
+  
     } catch (err) {
-      console.error(err);
-      console.log(err.response);
-      console.log(err.response?.data);
-      alert("Error updating database.");
-      
+      alert("Error updating subject.");
     }
   };
 
@@ -298,7 +330,7 @@ export default function App() {
 
     try {
       setLoading(true);
-      const response = await axios.post('http://127.0.0.1:5001/api/auth/login-or-register', {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL}/auth/login-or-register`, {
         email: authEmail.trim(),
         name: isRegistering ? authName.trim() : "Returning Student",
         password: authPassword.trim(),  //sent securely
@@ -316,7 +348,7 @@ export default function App() {
       setUser(activeUser);
       setAuthPassword(''); //clear password from memory after successful login
     } catch (err) {
-      alert(`❌ Auth failure: ${err.response?.data?.error || err.message}`);
+      alert(`Auth failure: ${err.response?.data?.error || err.message}`);
     } finally {
       setLoading(false);
     }
@@ -388,7 +420,57 @@ export default function App() {
   const todaysSubjects = subjects.filter(sub => sub.days && sub.days.includes(todayString));
   const notification = getSmartNotification(subjects, overall);
 
+  if (currentPage === "leavePlanner") {
+    return (
+      <LeavePlanner
+      subjects={subjects}
+      currentPage={currentPage}
+      setCurrentPage={setCurrentPage}
+      menuOpen={menuOpen}
+      setMenuOpen={setMenuOpen}
+      user={user}
+      isManageMode={false}
+      setIsManageMode={setIsManageMode}
+      setEditingSubjectId={setEditingSubjectId}
+      handleLogout={handleLogout}
+      />
+    );
+  }
+
+  if (currentPage === "goalPlanner") {
+    return (
+    <GoalPlannerPage 
+      currentPage={currentPage}
+      setCurrentPage={setCurrentPage}
+      menuOpen={menuOpen}
+      setMenuOpen={setMenuOpen}
+      user={user}
+      isManageMode={false}
+      setIsManageMode={setIsManageMode}
+      setEditingSubjectId={setEditingSubjectId}
+      handleLogout={handleLogout}
+    />
+    );
+  }
+  
+  if (currentPage === "analytics") {
+    return (
+    <AnalyticsPage
+    currentPage={currentPage}
+    setCurrentPage={setCurrentPage}
+    menuOpen={menuOpen}
+    setMenuOpen={setMenuOpen}
+    user={user}
+    isManageMode={false}
+    setIsManageMode={setIsManageMode}
+    setEditingSubjectId={setEditingSubjectId}
+    handleLogout={handleLogout}
+    />
+    );
+  }
+
   return (
+
     <DashboardPage
       isManageMode={isManageMode}
       setIsManageMode={setIsManageMode}
@@ -404,6 +486,16 @@ export default function App() {
       handleAttendance={handleAttendance}
       quickAddName={quickAddName}
       setQuickAddName={setQuickAddName}
+      quickAddAttended={quickAddAttended}
+      setQuickAddAttended={setQuickAddAttended}
+      quickAddTotal={quickAddTotal}
+      setQuickAddTotal={setQuickAddTotal}
+      editName={editName}
+      setEditName={setEditName}
+      editDays={editDays}
+      setEditDays={setEditDays}
+      quickAddDays={quickAddDays}
+      setQuickAddDays={setQuickAddDays}
       handleQuickAddSubject={handleQuickAddSubject}
       subjects={subjects}
       editingSubjectId={editingSubjectId}
@@ -414,7 +506,12 @@ export default function App() {
       saveManualCorrection={saveManualCorrection}
       handleDropSubject={handleDropSubject}
       calculateMetrics={calculateMetrics}
-      setEditingSubjectId={setEditingSubjectId}
+
+      currentPage={currentPage}
+      setCurrentPage={setCurrentPage}
+      menuOpen={menuOpen}
+      setMenuOpen={setMenuOpen}
+      user={user}
     />
   );
 }

@@ -1,4 +1,3 @@
-import React from "react";
 import { Sparkles, Plus, Rocket, X } from "lucide-react";
 
 export default function OnboardingPage({

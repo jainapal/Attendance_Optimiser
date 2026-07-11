@@ -1,4 +1,4 @@
-import React from "react";
+
 import AttendanceButton from "../common/AttendanceButton";
 
 export default function TodaySchedule({
