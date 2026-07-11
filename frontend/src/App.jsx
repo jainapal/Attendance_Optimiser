@@ -100,43 +100,6 @@ export default function App() {
     
   }, [user]);
 
-
-  // Initialize Google Sign-In Element
-  useEffect(() => {
-    /* global google */
-    if (window.google && (!user || !token)) {
-      google.accounts.id.initialize({
-        client_id: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com", // Replace later when you get a Client ID from Google Console
-        callback: async (response) => {
-          try {
-            setLoading(true);
-            const res = await axios.post(`${BACKEND_URL}/auth/google-login`, {
-              credential: response.credential
-            });
-            
-            localStorage.setItem('matrix_token', res.data.token);
-            localStorage.setItem('matrix_user', JSON.stringify(res.data.user));
-            
-            setToken(res.data.token);
-            setUser(res.data.user);
-          } catch (err) {
-            alert("Google Sign-in failed to initialize session.",err);
-          } finally {
-            setLoading(false);
-          }
-        }
-      });
-
-      google.accounts.id.renderButton(
-        document.getElementById("googleSignInBtn"),
-        { theme: "dark", size: "large", width: "100%", text: "continue_with" }
-      );
-    }
-  }, [user, token, isRegistering]);
-
-  
-
-
   const handleTemplateChange = (index, field, value) => {
     const updated = [...templateSubjects];
     updated[index][field] = value;

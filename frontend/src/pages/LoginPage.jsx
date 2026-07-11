@@ -57,16 +57,7 @@ export default function LoginPage({
             {isRegistering ? "Create Tracker Account" : "Access Live Matrix"}
           </button>
         </form>
-
-        <div className="relative flex py-2 items-center text-slate-700">
-            <div className="flex-grow border-t border-slate-800/60"></div>
-            <span className="flex-shrink mx-4 text-xs font-bold text-slate-500 uppercase tracking-widest">or</span>
-            <div className="flex-grow border-t border-slate-800/60"></div>
-          </div>
-
-          {/* This target container is picked up by the Google SDK initialization code above */}
-          <div id="googleSignInBtn" className="w-full overflow-hidden rounded-xl"></div>
-
+        
         <p className="text-center text-xs text-slate-500 mt-6 font-medium">
           {isRegistering ? "Already tracing logs?" : "First time using the calculator?"}{' '}
           <button onClick={() => setIsRegistering(!isRegistering)} className="text-violet-400 hover:underline font-bold">
