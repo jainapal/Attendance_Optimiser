@@ -75,15 +75,19 @@ const deleteSubject = async(req, res) => {
 }
 
 const addSubject = async (req, res) => {
-    const { name, days = [] } = req.body;
-
+    const { name, days = [], attended = 0, total = 0, } = req.body;
+    if (attended > total) {
+      return res.status(400).json({
+        error: "Attended classes cannot exceed total classes.",
+      });
+    }
   try {
     const newSubject = new Subject({
       name,
       userId: req.user.userId,
       days,
-      attended: 0,
-      total: 0
+      attended,
+      total
     });
     await newSubject.save();
     res.status(201).json(newSubject);
@@ -93,32 +97,64 @@ const addSubject = async (req, res) => {
 }
 
 const overrideAttendance = async (req, res) => {
-    const { attended, total } = req.body;
+  const {
+    name,
+    attended,
+    total,
+    days,
+  } = req.body;
+
   try {
     const subject = await Subject.findOne({
       _id: req.params.id,
       userId: req.user.userId,
     });
-    if (!subject) return res.status(404).json({ error: 'Subject not found' });
 
-    subject.attended = parseInt(attended, 10);
-    subject.total = parseInt(total, 10);
+    if (!subject) {
+      return res.status(404).json({
+        error: "Subject not found.",
+      });
+    }
+
+    // Validation
     if (
-      attended < 0 ||
-      total < 0 ||
-      attended > total
+      Number(attended) < 0 ||
+      Number(total) < 0 ||
+      Number(attended) > Number(total)
     ) {
       return res.status(400).json({
         error: "Invalid attendance values.",
       });
     }
+
+    if (!name || !name.trim()) {
+      return res.status(400).json({
+        error: "Course name cannot be empty.",
+      });
+    }
+
+    if (!Array.isArray(days) || days.length === 0) {
+      return res.status(400).json({
+        error: "Select at least one lecture day.",
+      });
+    }
+
+    // Update fields
+    subject.name = name.trim();
+    subject.attended = Number(attended);
+    subject.total = Number(total);
+    subject.days = days;
+
     await subject.save();
 
     res.json(subject);
+
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({
+      error: err.message,
+    });
   }
-}
+};
 
 const initializeDashboard = async (req, res) => {
     const { customizedSubjects } = req.body; 

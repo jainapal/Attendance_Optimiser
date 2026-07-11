@@ -7,7 +7,7 @@ exports.validateAuth = [
     .withMessage("Please enter a valid email."),
 
   body("password")
-    .isLength({ min: 6 })
+    .isLength({ min: 5 })
     .withMessage("Password must be at least 6 characters."),
 
   body("name")

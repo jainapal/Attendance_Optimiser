@@ -12,7 +12,7 @@ const loginOrRegister = async (req, res) => {
   
     try {
       // 1. Look for the user in the database
-      let user = await User.findOne({ email: email.toLowerCase().trim() });
+      let user = await User.findOne({ email: email.toLowerCase().trim() }).select("+password");
   
       // --- CASE A: USER IS SIGNING UP ---
       if (isRegistering) {

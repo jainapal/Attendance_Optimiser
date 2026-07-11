@@ -14,7 +14,8 @@ const UserSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: true
+    required: true,
+    select: false
   },
   googleId: {
     type: String, // This will store their unique ID if they login with Google
