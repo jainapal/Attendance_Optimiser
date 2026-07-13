@@ -24,8 +24,7 @@ import { calculateMetrics, calculateOverallStats } from "./utils/attendanceCalcu
 const BACKEND_URL = `${import.meta.env.VITE_BACKEND_URL}/subjects`;
 
 
-console.log("ENV =", import.meta.env);
-console.log("BACKEND =", import.meta.env.VITE_BACKEND_URL);
+
 
 export default function App() {
 
@@ -147,7 +146,7 @@ export default function App() {
       setLoading(true);
       //send initialisation payload to backend
       const res = await axios.post(
-        `${BACKEND_URL}/subjects/initialize`,
+        `${BACKEND_URL}/initialize`,
         {
           customizedSubjects: processedSubjects,
         },
@@ -287,8 +286,6 @@ export default function App() {
     }
   };
 
-  console.log("BACKEND:", import.meta.env.VITE_BACKEND_URL);
-  console.log("API:", import.meta.env.VITE_API_URL);
   const handleAuthSubmit = async (e) => {
     e.preventDefault();
     if (!authEmail.trim() || !authPassword.trim()) return alert("Email and Password are required!");
@@ -314,10 +311,6 @@ export default function App() {
       setUser(activeUser);
       setAuthPassword(''); //clear password from memory after successful login
     } catch (err) {
-      console.log(err);
-      console.log(err.response);
-      console.log(err.response?.data);
-
       alert(
         JSON.stringify(err.response?.data || err.message, null, 2)
       );
