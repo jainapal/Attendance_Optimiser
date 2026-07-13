@@ -1,6 +1,7 @@
 export default function AnalysisCard({ analysis,targetAttendance }) {
     if (!analysis) return null;
-  
+
+    
     return (
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 mt-6 shadow-xl">
   
@@ -49,7 +50,7 @@ export default function AnalysisCard({ analysis,targetAttendance }) {
           </div>
           {analysis.requestedLeaveDays > analysis.maxSafeLeave ? (
             <p className="text-red-400 mt-4 font-medium">
-              Reduce your leave by{" "}
+              Your planned leave exceeds the safe limit by{" "}
               {analysis.requestedLeaveDays - analysis.maxSafeLeave} day(s).
             </p>
             ) : (
@@ -79,19 +80,17 @@ export default function AnalysisCard({ analysis,targetAttendance }) {
           </h3>
   
           <div className="space-y-3">
-            {analysis.projectedSubjects.map((subject) => (
-              <div
-                key={subject._id}
-                className="flex justify-between items-center bg-slate-950 border border-slate-800 rounded-xl px-4 py-3"
-              >
+            {analysis.projectedSubjects.map((subject) => {
+             const recovery = analysis.recoveryPlan.find(
+                (item) => item._id === subject._id
+              );
+
+              return (
+            <div key={subject._id} className="space-y-2">
+              <div className="flex justify-between items-center bg-slate-950 border border-slate-800 rounded-xl px-4 py-3">
                 <div>
-                  <p className="font-medium text-white">
-                    {subject.name}
-                  </p>
-  
-                  <p className="text-xs text-slate-400">
-                    Missed Classes: {subject.missedClasses}
-                  </p>
+                  <p className="font-medium text-white">{subject.name}</p>
+                  <p className="text-xs text-slate-400">Missed Classes: {subject.missedClasses}</p>
                 </div>
   
                 <span
@@ -104,7 +103,29 @@ export default function AnalysisCard({ analysis,targetAttendance }) {
                   {subject.projectedPercentage}%
                 </span>
               </div>
-            ))}
+    
+              {recovery && (
+                <div className="mt-3 rounded-lg bg-violet-500/10 border border-violet-500/20 p-3">
+                  <p className="text-sm text-violet-300 font-medium">
+                    Recovery Plan
+                 </p>
+
+                <p className="text-sm text-slate-300 mt-1">
+                  After your leave ends, attend the next{" "}
+                  <span className="font-bold text-white">
+                  {recovery.requiredRecoveryClasses}
+                  </span>{" "}
+                  consecutive{" "}
+                  <span className="font-semibold text-white">
+                  {subject.name}
+                  </span>{" "}
+                  classes to recover your attendance.
+               </p>
+                </div>
+              )}
+           </div>
+            );
+          })}
           </div>
         </div>
       </div>

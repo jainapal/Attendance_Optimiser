@@ -142,6 +142,23 @@ export default function App() {
       days: sub.days
     }));
 
+    for (const sub of processedSubjects) {
+      if (sub.days.length === 0) {
+        alert(`${sub.name}: Please select at least one lecture day.`);
+        return;
+      }
+    
+      if (sub.attended > sub.total) {
+        alert(`${sub.name}: Attended classes cannot exceed total classes.`);
+        return;
+      }
+    
+      if (sub.attended < 0 || sub.total < 0) {
+        alert(`${sub.name}: Attendance values cannot be negative.`);
+        return;
+      }
+    }
+
     try {
       setLoading(true);
       //send initialisation payload to backend

@@ -183,6 +183,27 @@ const initializeDashboard = async (req, res) => {
       days: subject.days || []
     }));
 
+    // Validate every subject before inserting
+    for (const sub of subjectsToSave) {
+      if (!sub.days || sub.days.length === 0) {
+        return res.status(400).json({
+          error: `Please select at least one lecture day for "${sub.name}".`,
+        });
+      }
+      
+      if (sub.attended < 0 || sub.total < 0) {
+        return res.status(400).json({
+          error: `Negative attendance values are not allowed for "${sub.name}".`,
+        });
+      }
+
+      if (sub.attended > sub.total) {
+        return res.status(400).json({
+          error: `Attended classes cannot exceed total classes for "${sub.name}".`,
+        });
+      }
+    }
+
     // 3. Bulk insert everything into MongoDB in one trip
     const savedSubjects = await Subject.insertMany(subjectsToSave);
     
