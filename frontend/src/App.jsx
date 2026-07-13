@@ -293,7 +293,7 @@ export default function App() {
 
     try {
       setLoading(true);
-      const response = await axios.post(`${import.meta.env.VITE_API_URL}/auth/login-or-register`, {
+      const response = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/auth/login-or-register`, {
         email: authEmail.trim(),
         name: isRegistering ? authName.trim() : "Returning Student",
         password: authPassword.trim(),  //sent securely
