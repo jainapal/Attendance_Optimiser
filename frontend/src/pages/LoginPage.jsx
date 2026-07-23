@@ -12,7 +12,7 @@ export default function LoginPage({
   handleAuthSubmit,
 }) {
   return (
-    <div className="max-w-md mx-auto min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center px-6 font-sans">
+    <div className="max-w-md lg:max-w-lg mx-auto min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center px-6 font-sans">
         <div className="space-y-6 text-center">
           <div className="inline-flex p-4 bg-violet-600 rounded-3xl shadow-xl shadow-violet-600/30 mb-2 animate-bounce">
             <Sparkles className="w-8 h-8 text-white" />
@@ -23,6 +23,7 @@ export default function LoginPage({
           </div>
         </div>
 
+        <div className="bg-slate-900 rounded-3xl lg:p-10 mt-4">
         <form onSubmit={handleAuthSubmit} className="mt-8 space-y-4">
           {isRegistering && (
             <div>
@@ -57,6 +58,7 @@ export default function LoginPage({
             {isRegistering ? "Create Tracker Account" : "Access Live Matrix"}
           </button>
         </form>
+        </div>
         
         <p className="text-center text-xs text-slate-500 mt-6 font-medium">
           {isRegistering ? "Already tracing logs?" : "First time using the calculator?"}{' '}

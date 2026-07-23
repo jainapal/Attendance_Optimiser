@@ -62,7 +62,7 @@ export default function DashboardPage({
           user={user}
         />  
 
-        <div className="max-w-md mx-auto min-h-screen bg-slate-950 shadow-[0_0_40px_rgba(0,0,0,0.35)] text-slate-100 flex flex-col font-sans">
+        <div className="max-w-md lg:max-w-7xl mx-auto min-h-screen bg-slate-950 shadow-[0_0_40px_rgba(0,0,0,0.35)] text-slate-100 flex flex-col font-sans">
           <Header
             menuOpen={menuOpen}
             setMenuOpen={setMenuOpen}
@@ -70,26 +70,29 @@ export default function DashboardPage({
             setIsManageMode={setIsManageMode}
             setEditingSubjectId={setEditingSubjectId}
           />
-          <main className="flex-1 p-4 space-y-4 overflow-y-auto pb-24">
+          <main className="flex-1 p-4 lg:p-8 space-y-4 overflow-y-auto pb-24">
 
-          <NotificationBanner notification = {notification} />
+          <div className="space-y-6">
+            <NotificationBanner notification = {notification} />
 
             {!isManageMode && (
-            <AggregateCard
-            globalPercentage={globalPercentage}
-            totalAttended={totalAttended}
-            totalClasses={totalClasses}
+              <div className="grid lg:grid-cols-2 gap-6">
+              <AggregateCard
+              globalPercentage={globalPercentage}
+              totalAttended={totalAttended}
+              totalClasses={totalClasses}
+              />
+
+              <TodaySchedule 
+              todayString={todayString} 
+              todaysSubjects={todaysSubjects} 
+              handleAttendance={handleAttendance}
             />
+
+            </div>
             )}
 
-            <TodaySchedule 
-            todayString={todayString} 
-            todaysSubjects={todaysSubjects} 
-            handleAttendance={handleAttendance}
-            />
-
-            
-            {isManageMode && (
+              {isManageMode && (
                <QuickAddSubject
                 quickAddName={quickAddName}
                 setQuickAddName={setQuickAddName}
@@ -102,10 +105,9 @@ export default function DashboardPage({
 
                 handleQuickAddSubject={handleQuickAddSubject}
               />
-            )}
+              )}
 
-            
-            <SubjectList
+              <SubjectList
                subjects={subjects}
                isManageMode={isManageMode}
                editingSubjectId={editingSubjectId}
@@ -122,7 +124,8 @@ export default function DashboardPage({
                handleDropSubject={handleDropSubject}
                calculateMetrics={calculateMetrics}
                handleAttendance={handleAttendance}
-            />
+              />
+          </div>
 
           </main>
         </div>

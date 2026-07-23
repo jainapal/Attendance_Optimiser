@@ -96,7 +96,7 @@ const changeMode = (newMode) => {
     
       
 
-    <div className="max-w-md mx-auto min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+    <div className="max-w-md lg:max-w-5xl mx-auto min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
     <Header
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
@@ -105,7 +105,7 @@ const changeMode = (newMode) => {
         setEditingSubjectId={setEditingSubjectId}
     />
     <div className="px-4 pt-5 pb-6">
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-5 shadow-md">
+    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-5 shadow-md lg:p-8">
     <main className="px-4 pb-6 pt-1">
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-8">🛡 Safe Leave Planner</h1>
@@ -139,7 +139,7 @@ const changeMode = (newMode) => {
       </div>
 
       {mode === "dates" ? (
-        <div className="space-y-4">
+        <div className="lg:grid lg:grid-cols-2 gap-6 space-y-4">
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
               Start Date</label>
@@ -164,7 +164,7 @@ const changeMode = (newMode) => {
         </div>
       ) : (
         <div>
-          <div className="space-y-4">
+          <div className="lg:grid lg:grid-cols-2 gap-6 space-y-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
                 Start Date</label>

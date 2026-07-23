@@ -353,7 +353,7 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="max-w-md mx-auto min-h-screen bg-slate-900 flex items-center justify-center">
+      <div className="max-w-md lg:max-w-7xl mx-auto min-h-screen bg-slate-900 lg:px-8 flex items-center justify-center">
         <RefreshCw className="w-8 h-8 text-violet-500 animate-spin" />
       </div>
     );

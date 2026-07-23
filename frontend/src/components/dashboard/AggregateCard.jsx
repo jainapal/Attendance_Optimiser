@@ -7,7 +7,7 @@ export default function AggregateCard({
   totalClasses,
 }) {
   return (
-    <div className="bg-gradient-to-br from-violet-600 to-indigo-700 text-white rounded-3xl p-6 shadow-xl shadow-indigo-950/40 space-y-4">
+    <div className="bg-gradient-to-br from-violet-600 to-indigo-700 text-white rounded-3xl p-4 lg:p-6 shadow-xl shadow-indigo-950/40 space-y-4">
 
       <div className="flex justify-between items-center">
         <span className="text-[10px] font-bold uppercase tracking-widest text-violet-200 bg-white/10 px-2 py-0.5 rounded-md">

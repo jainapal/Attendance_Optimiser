@@ -37,6 +37,8 @@ export default function AnalysisCard({ analysis,targetAttendance }) {
           </p>
         </div>
 
+        <div className="grid lg:grid-cols-2 gap-5">
+           {/* Leave Summary */}
         <div className="mt-6 bg-slate-950 border border-slate-800 rounded-xl p-4">
           <h3 className="text-lg font-bold mb-4">Leave Summary</h3>
 
@@ -61,7 +63,6 @@ export default function AnalysisCard({ analysis,targetAttendance }) {
           )}
         </div>
 
-
         {/* Overall Attendance */}
         <div className="mt-6 bg-slate-950 rounded-xl p-4 border border-slate-800">
           <p className="text-sm text-slate-400">
@@ -71,6 +72,7 @@ export default function AnalysisCard({ analysis,targetAttendance }) {
           <p className="text-4xl font-black text-violet-400 mt-1">
             {analysis.overall.overallPercentage}%
           </p>
+        </div>
         </div>
   
         {/* Subject Breakdown */}

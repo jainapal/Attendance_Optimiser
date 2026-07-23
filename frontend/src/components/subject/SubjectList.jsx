@@ -19,7 +19,7 @@ export default function SubjectList({
   handleAttendance,
 }) {
   return (
-    <>
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
       {subjects.map((subject) => (
         <SubjectCard
           key={subject._id}
@@ -41,6 +41,6 @@ export default function SubjectList({
           handleAttendance={handleAttendance}
         />
       ))}
-    </>
+    </div>
   );
 }
